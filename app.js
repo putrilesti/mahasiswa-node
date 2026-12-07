@@ -40,17 +40,26 @@ app.use((req, res, next) => {
   next();
 });
 
-// ===== TAMPILKAN DATA =====
+// ===== TAMPILKAN DATA + CARI BERDASARKAN NIM (fitur baru v1.1.0) =====
 app.get("/", async (req, res, next) => {
   try {
-    const [rows] = await pool.query("SELECT * FROM mahasiswa ORDER BY nim");
+    const cariNim = (req.query.nim || "").trim();
+    let rows;
+    if (cariNim) {
+      [rows] = await pool.query("SELECT * FROM mahasiswa WHERE nim LIKE ? ORDER BY nim", [`%${cariNim}%`]);
+      console.log(`[CARI] NIM "${cariNim}" -> ${rows.length} hasil`);
+    } else {
+      [rows] = await pool.query("SELECT * FROM mahasiswa ORDER BY nim");
+    }
+    const [[{ total }]] = await pool.query("SELECT COUNT(*) AS total FROM mahasiswa");
     const [[{ jumlahProdi }]] = await pool.query("SELECT COUNT(DISTINCT prodi) AS jumlahProdi FROM mahasiswa");
     res.render("index", {
       judul: "Daftar Mahasiswa",
       menu: "data",
       rows,
-      total: rows.length,
+      total,
       jumlahProdi,
+      cariNim,
       info: PESAN[req.query.pesan] || null,
     });
   } catch (err) {

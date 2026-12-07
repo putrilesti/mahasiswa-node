@@ -43,8 +43,16 @@
     <div class="card-head">
         <div>
             <h2>Data Mahasiswa</h2>
-            <p>Semua mahasiswa yang terdaftar</p>
+            <p><%= cariNim ? 'Hasil pencarian NIM "' + cariNim + '" (' + rows.length + ' data)' : 'Semua mahasiswa yang terdaftar' %></p>
         </div>
+        <form method="GET" action="/" class="search">
+            <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" name="nim" placeholder="Cari berdasarkan NIM..." value="<%= cariNim %>">
+            </div>
+            <button type="submit" class="btn btn-primary">Cari</button>
+            <% if (cariNim) { %><a href="/" class="btn btn-light">Reset</a><% } %>
+        </form>
     </div>
 
     <%- include('partials/tabel') %>
