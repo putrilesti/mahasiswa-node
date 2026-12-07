@@ -1,0 +1,25 @@
+<!-- Pop-up konfirmasi hapus -->
+<div class="modal-bg" id="modalHapus" onclick="if(event.target===this) tutupModal()">
+    <div class="modal">
+        <div class="modal-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </div>
+        <h3>Hapus data mahasiswa?</h3>
+        <p>Data <b id="namaHapus"></b> akan dihapus permanen dan tidak bisa dikembalikan.</p>
+        <form method="POST" id="formHapus" class="tombol">
+            <button type="button" class="btn btn-light" onclick="tutupModal()">Batal</button>
+            <button type="submit" class="btn btn-danger">Ya, Hapus</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function konfirmasiHapus(tombol) {
+    document.getElementById('namaHapus').textContent = tombol.dataset.nama;
+    document.getElementById('formHapus').action = '/hapus/' + encodeURIComponent(tombol.dataset.nim);
+    document.getElementById('modalHapus').classList.add('tampil');
+}
+function tutupModal() {
+    document.getElementById('modalHapus').classList.remove('tampil');
+}
+</script>

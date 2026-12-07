@@ -1,0 +1,91 @@
+<%- include('partials/header') %>
+<%
+  const nilai = (k) => (data && data[k] !== undefined && data[k] !== null) ? data[k] : "";
+  const prodiList = daftarProdi.slice();
+  if (nilai('prodi') && !prodiList.includes(nilai('prodi'))) prodiList.push(nilai('prodi'));
+%>
+
+<div class="page-head">
+    <div>
+        <div class="breadcrumb"><a href="/">Beranda / Mahasiswa</a> / <%= modeEdit ? 'Ubah' : 'Tambah' %></div>
+        <h1><%= modeEdit ? 'Ubah Data Mahasiswa' : 'Tambah Mahasiswa Baru' %></h1>
+    </div>
+</div>
+
+<% if (error) { %>
+<div class="alert alert-err form-card">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+    <%= error %>
+</div>
+<% } %>
+
+<form method="POST" action="<%= modeEdit ? '/edit/' + encodeURIComponent(data.nim) : '/tambah' %>" class="card form-card">
+    <div class="card-head">
+        <div>
+            <h2>Informasi Mahasiswa</h2>
+            <p><%= modeEdit ? 'Perbarui data lalu klik Simpan Perubahan.' : 'Lengkapi semua kolom di bawah ini.' %></p>
+        </div>
+    </div>
+
+    <div class="form-body">
+        <div class="field">
+            <label>NIM <%- modeEdit ? '<small>(tidak bisa diubah)</small>' : '' %></label>
+            <div class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4M7 13h10M7 17h6"/></svg>
+                <input type="text" name="nim" value="<%= nilai('nim') %>" placeholder="contoh: 2301150" required <%= modeEdit ? 'disabled' : '' %>>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Nama Lengkap</label>
+            <div class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+                <input type="text" name="nama" value="<%= nilai('nama') %>" placeholder="Nama sesuai KTM" required>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Program Studi</label>
+            <div class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+                <select name="prodi" required>
+                    <option value="">-- Pilih program studi --</option>
+                    <% prodiList.forEach(p => { %>
+                        <option <%= p === nilai('prodi') ? 'selected' : '' %>><%= p %></option>
+                    <% }) %>
+                </select>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Semester</label>
+            <div class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <select name="semester" required>
+                    <option value="">-- Pilih semester --</option>
+                    <% for (let s = 1; s <= 14; s++) { %>
+                        <option value="<%= s %>" <%= String(s) === String(nilai('semester')) ? 'selected' : '' %>>Semester <%= s %></option>
+                    <% } %>
+                </select>
+            </div>
+        </div>
+
+        <div class="field full">
+            <label>Email</label>
+            <div class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+                <input type="email" name="email" value="<%= nilai('email') %>" placeholder="nama@email.com" required>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-foot">
+        <a href="/" class="btn btn-light">Batal</a>
+        <button type="submit" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <%= modeEdit ? 'Simpan Perubahan' : 'Simpan Data' %>
+        </button>
+    </div>
+</form>
+
+<%- include('partials/footer') %>

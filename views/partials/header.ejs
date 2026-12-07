@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= judul %> | <%= namaApp %></title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+            </div>
+            <div>
+                <b><%= namaApp %></b>
+                <small>Node.js + MySQL</small>
+            </div>
+        </div>
+
+        <div class="menu-label">Menu</div>
+        <nav class="menu">
+            <a href="/" class="<%= menu === 'data' ? 'aktif' : '' %>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+                Daftar Mahasiswa
+            </a>
+            <a href="/tambah" class="<%= menu === 'tambah' ? 'aktif' : '' %>">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>
+                Tambah Mahasiswa
+            </a>
+        </nav>
+
+        <div class="sidebar-foot">
+            <span class="env-badge"><%= lingkungan %></span>
+            <div style="margin-top:8px">Versi <%= versi %></div>
+        </div>
+    </aside>
+
+    <main class="main">
